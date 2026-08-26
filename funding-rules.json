@@ -1,73 +1,180 @@
 {
   "meta": {
-    "version": "2026-08",
-    "asOf": "2026-08-16",
+    "version": "2026-08b",
+    "asOf": "2026-08-26",
     "verifiedOn": "2026-08-16",
     "primarySource": "https://www.gov.uk/government/publications/apprenticeship-funding-rules",
     "note": "Canonical apprenticeship-funding constants for every Arthur Curtis / Fundable app. SINGLE SOURCE OF TRUTH — apps fetch this and map it into their own shape; each app keeps a baked-in copy as an offline fallback. Every funding figure carries its own gov.uk source + asOf so the source-trace layer can render them. Constants only — NOT calculation logic.",
-    "consumers": ["arthur-curtis-site (AC.RULES)", "Levy-Calculator / Fundable (RULEBOOK)"]
+    "consumers": [
+      "arthur-curtis-site (AC.RULES)",
+      "Levy-Calculator / Fundable (RULEBOOK)"
+    ]
   },
-
   "levy": {
-    "rate":      { "value": 0.005, "source": "https://www.gov.uk/guidance/pay-apprenticeship-levy", "asOf": "2026-08-16", "note": "0.5% of annual pay bill" },
-    "allowance": { "value": 15000, "source": "https://www.gov.uk/guidance/pay-apprenticeship-levy", "asOf": "2026-08-16", "note": "£15,000 annual levy allowance; only pay bills over £3m pay" },
-    "topUp":     { "value": 0.10,  "source": "https://www.gov.uk/guidance/manage-apprenticeship-funds", "asOf": "2026-08-16", "note": "10% government top-up on levy entering the account" }
+    "rate": {
+      "value": 0.005,
+      "source": "https://www.gov.uk/guidance/pay-apprenticeship-levy",
+      "asOf": "2026-08-16",
+      "note": "0.5% of annual pay bill"
+    },
+    "allowance": {
+      "value": 15000,
+      "source": "https://www.gov.uk/guidance/pay-apprenticeship-levy",
+      "asOf": "2026-08-16",
+      "note": "£15,000 annual levy allowance; only pay bills over £3m pay"
+    },
+    "topUp": {
+      "value": 0,
+      "valueBefore": 0.1,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-technical-funding-guide/apprenticeship-technical-funding-guide-from-august-2026",
+      "asOf": "2026-08-26",
+      "note": "REMOVED from August 2026. Government added 10% to declarations entering the account until then; new funds get nothing on top. Funds banked before the boundary keep the top-up they already received."
+    }
   },
-
   "expiry": {
-    "monthsFrom":      { "value": 12, "source": "https://www.gov.uk/guidance/manage-apprenticeship-funds", "asOf": "2026-08-16", "note": "Funds expire 12 months after they enter the account (rolling, oldest-first) — from August 2026" },
-    "monthsBefore":    { "value": 24, "source": "https://www.gov.uk/guidance/manage-apprenticeship-funds", "asOf": "2026-08-16", "note": "Funds banked before August 2026 keep the previous 24-month clock" },
-    "changed":         "August 2026",
+    "monthsFrom": {
+      "value": 12,
+      "source": "https://www.gov.uk/guidance/manage-apprenticeship-funds",
+      "asOf": "2026-08-16",
+      "note": "Funds expire 12 months after they enter the account (rolling, oldest-first) — from August 2026"
+    },
+    "monthsBefore": {
+      "value": 24,
+      "source": "https://www.gov.uk/guidance/manage-apprenticeship-funds",
+      "asOf": "2026-08-16",
+      "note": "Funds banked before August 2026 keep the previous 24-month clock"
+    },
+    "changed": "August 2026",
     "boundaryMonthKey": 24319
   },
-
   "coInvest": {
-    "employerBefore":  { "value": 0.05, "source": "https://www.gov.uk/guidance/apprenticeship-funding-rules", "asOf": "2026-08-16", "note": "Employer co-investment share before the August 2026 boundary" },
-    "employerFrom":    { "value": 0.25, "source": "https://www.gov.uk/guidance/apprenticeship-funding-rules", "asOf": "2026-08-16", "note": "Employer co-investment share from the August 2026 boundary" },
-    "govNonLevy":      { "value": 0.95, "source": "https://www.apprenticeships.gov.uk/employers/funding-an-apprenticeship-non-levy", "asOf": "2026-08-16", "note": "Government share for non-levy employers (before the step-up)" },
-    "fullyFundedAges": "16-21"
+    "employerBefore": {
+      "value": 0.05,
+      "source": "https://www.gov.uk/guidance/apprenticeship-funding-rules",
+      "asOf": "2026-08-16",
+      "note": "Employer co-investment share before the August 2026 boundary"
+    },
+    "employerFrom": {
+      "value": 0.25,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules-and-assessment-plan-guidance-2026-to-2027",
+      "asOf": "2026-08-26",
+      "note": "Levy payer with insufficient funds, apprentice aged 25+ (r.213.1). This rate does NOT apply to non-levy employers."
+    },
+    "govNonLevy": {
+      "value": 0.95,
+      "source": "https://www.apprenticeships.gov.uk/employers/funding-an-apprenticeship-non-levy",
+      "asOf": "2026-08-16",
+      "note": "Government share for non-levy employers (before the step-up)"
+    },
+    "employerNonLevyFrom": {
+      "value": 0.05,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules-and-assessment-plan-guidance-2026-to-2027",
+      "asOf": "2026-08-26",
+      "note": "Non-levy employer, apprentice aged 25+ (r.213.2). Government funds 95%."
+    },
+    "fullyFundedToAge": {
+      "value": 24,
+      "valueBefore": 21,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules-and-assessment-plan-guidance-2026-to-2027",
+      "asOf": "2026-08-26",
+      "note": "From August 2026 the government funds 100% for ANY apprentice aged 16-24 at the start of training, for non-levy employers (r.214.1) and for levy payers with insufficient funds (r.214.2). No fewer-than-50-employees test and no care-leaver/EHCP condition - both belonged to the superseded rule, under which only 16-21, or 22-24 with an EHC plan or care experience, qualified."
+    }
   },
-
   "ni": {
-    "employerRate":             { "value": 0.15,   "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027", "asOf": "2026-08-16", "note": "Employer NIC rate" },
-    "secondaryThreshold":       { "value": 5000,   "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027", "asOf": "2026-08-16", "note": "Secondary Threshold" },
-    "apprenticeUpperThreshold": { "value": 50270,  "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027", "asOf": "2026-08-16", "note": "Apprentice Upper Secondary Threshold — 0% employer NIC ST→AUST for under-25 apprentices" },
+    "employerRate": {
+      "value": 0.15,
+      "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "asOf": "2026-08-16",
+      "note": "Employer NIC rate"
+    },
+    "secondaryThreshold": {
+      "value": 5000,
+      "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "asOf": "2026-08-16",
+      "note": "Secondary Threshold"
+    },
+    "apprenticeUpperThreshold": {
+      "value": 50270,
+      "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "asOf": "2026-08-16",
+      "note": "Apprentice Upper Secondary Threshold — 0% employer NIC ST→AUST for under-25 apprentices"
+    },
     "exemptUnderAge": 25
   },
-
   "incentives": {
-    "employerPayment":       { "value": 1000, "source": "https://www.gov.uk/employing-an-apprentice/get-funding", "asOf": "2026-08-16", "note": "£1,000 to the employer — apprentice 16-18, or 19-24 care leaver / has an EHCP" },
-    "hiringPayment":         { "value": 2000, "from": "2026-10-01", "source": "https://www.gov.uk/government/news/new-apprenticeship-funding-to-transform-investment-in-skills", "asOf": "2026-08-16", "note": "£2,000 hiring payment — non-levy employer, NEW apprentice 16-24, start on/after 1 Oct 2026" },
-    "careLeaverBursary":     { "value": 3000, "source": "https://www.gov.uk/government/publications/apprenticeships-bursary-for-care-leavers/apprenticeships-care-leavers-bursary-policy-summary", "asOf": "2026-08-16", "note": "£3,000 paid to the APPRENTICE (care leaver, under 25) — not the employer" },
-    "learningSupportMonthly": { "value": 150, "source": "https://www.gov.uk/guidance/apprenticeship-funding-rules", "asOf": "2026-08-16", "note": "Learning support, per month" }
+    "employerPayment": {
+      "value": 1000,
+      "source": "https://www.gov.uk/employing-an-apprentice/get-funding",
+      "asOf": "2026-08-16",
+      "note": "£1,000 to the employer — apprentice 16-18, or 19-24 care leaver / has an EHCP"
+    },
+    "hiringPayment": {
+      "value": 2000,
+      "from": "2026-10-01",
+      "source": "https://www.gov.uk/government/news/new-apprenticeship-funding-to-transform-investment-in-skills",
+      "asOf": "2026-08-16",
+      "note": "£2,000 hiring payment — non-levy employer, NEW apprentice 16-24, start on/after 1 Oct 2026"
+    },
+    "careLeaverBursary": {
+      "value": 3000,
+      "source": "https://www.gov.uk/government/publications/apprenticeships-bursary-for-care-leavers/apprenticeships-care-leavers-bursary-policy-summary",
+      "asOf": "2026-08-16",
+      "note": "£3,000 paid to the APPRENTICE (care leaver, under 25) — not the employer"
+    },
+    "learningSupportMonthly": {
+      "value": 150,
+      "source": "https://www.gov.uk/guidance/apprenticeship-funding-rules",
+      "asOf": "2026-08-16",
+      "note": "Learning support, per month"
+    }
   },
-
   "level7": {
-    "fundedMaxAge":         21,
+    "fundedMaxAge": 21,
     "careLeaverEhcpMaxAge": 24,
-    "changed":              "January 2026",
-    "source":               "https://www.gov.uk/government/publications/apprenticeship-funding/apprenticeship-funding",
-    "note":                 "From Jan 2026, Level 7 is levy-funded for 16-21 only (or under-25 care leaver/EHCP); otherwise self-funded"
+    "changed": "January 2026",
+    "source": "https://www.gov.uk/government/publications/apprenticeship-funding/apprenticeship-funding",
+    "note": "From Jan 2026, Level 7 is levy-funded for 16-21 only (or under-25 care leaver/EHCP); otherwise self-funded"
   },
-
   "delivery": {
-    "drawTraining":            { "value": 0.80, "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules", "asOf": "2026-08-16", "note": "80% of the band drawn over the practical period" },
-    "drawEpa":                 { "value": 0.20, "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules", "asOf": "2026-08-16", "note": "20% of the band at end-point assessment" },
-    "transferCapPct":          { "value": 0.50, "source": "https://www.gov.uk/guidance/transferring-apprenticeship-service-funds", "asOf": "2026-08-16", "note": "Employers may gift up to 50% of their annual levy" },
+    "drawTraining": {
+      "value": 0.8,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules",
+      "asOf": "2026-08-16",
+      "note": "80% of the band drawn over the practical period"
+    },
+    "drawEpa": {
+      "value": 0.2,
+      "source": "https://www.gov.uk/government/publications/apprenticeship-funding-rules",
+      "asOf": "2026-08-16",
+      "note": "20% of the band at end-point assessment"
+    },
+    "transferCapPct": {
+      "value": 0.5,
+      "source": "https://www.gov.uk/guidance/transferring-apprenticeship-service-funds",
+      "asOf": "2026-08-16",
+      "note": "Employers may gift up to 50% of their annual levy"
+    },
     "apprenticeshipMinMonths": 8
   },
-
   "benchmarks": {
-    "nationalAchievementRate": { "value": 0.654, "period": "2024/25", "source": "https://www.gov.uk/government/statistics/apprenticeships-and-traineeships", "asOf": "2026-08-16", "note": "National apprenticeship achievement rate 2024/25 (65.4%)" }
+    "nationalAchievementRate": {
+      "value": 0.654,
+      "period": "2024/25",
+      "source": "https://www.gov.uk/government/statistics/apprenticeships-and-traineeships",
+      "asOf": "2026-08-16",
+      "note": "National apprenticeship achievement rate 2024/25 (65.4%)"
+    }
   },
-
   "headline": {
     "avgApprenticeCost": 9000,
     "note": "Indicative average band for headline maths ONLY — not a funding rule; do not use in per-programme costing"
   },
-
   "units": {
-    "coInvest": 0.05, "m1": 0.30, "m2": 0.70, "minHours": 30, "maxHours": 140,
+    "coInvest": 0.05,
+    "m1": 0.3,
+    "m2": 0.7,
+    "minHours": 30,
+    "maxHours": 140,
     "liveFrom": "2026-04-01",
     "note": "Apprenticeship units — reserved for the units module"
   }
